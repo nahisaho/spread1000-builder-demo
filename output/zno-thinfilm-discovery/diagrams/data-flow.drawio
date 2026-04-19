@@ -1,0 +1,141 @@
+<mxfile host="app.diagrams.net" modified="2026-04-19T00:00:00.000Z" agent="SPReAD Builder" version="24.0.0" type="device">
+  <diagram id="data-flow" name="Data Flow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Phase 1: 研究空白領域発見 -->
+        <mxCell id="p1" value="&lt;b&gt;Phase 1: 研究空白領域発見&lt;/b&gt;" style="rounded=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontSize=12;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="260" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="papers" value="論文DB&lt;br&gt;(Scopus/WoS)&lt;br&gt;~3,000件" style="shape=cylinder3;fillColor=#BBDEFB;strokeColor=#1565C0;fontSize=10;html=1;size=12;" vertex="1" parent="p1">
+          <mxGeometry x="20" y="50" width="80" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="gpt4o" value="Azure OpenAI&lt;br&gt;GPT-4o&lt;br&gt;論文マイニング" style="rounded=1;fillColor=#9C27B0;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="p1">
+          <mxGeometry x="140" y="50" width="100" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="whitespace" value="研究空白領域&lt;br&gt;レポート" style="shape=document;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;html=1;" vertex="1" parent="p1">
+          <mxGeometry x="80" y="160" width="100" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pe1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#1565C0;" edge="1" source="papers" target="gpt4o" parent="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pe2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#9C27B0;" edge="1" source="gpt4o" target="whitespace" parent="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Phase 2: AI候補物質探索 -->
+        <mxCell id="p2" value="&lt;b&gt;Phase 2: AI候補物質探索&lt;/b&gt;" style="rounded=1;fillColor=#E3F2FD;strokeColor=#2196F3;fontSize=12;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="20" width="260" height="350" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mgen" value="MatterGen&lt;br&gt;条件付き構造生成&lt;br&gt;~10,000構造" style="rounded=1;fillColor=#9C27B0;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="p2">
+          <mxGeometry x="80" y="50" width="110" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="candidates" value="候補構造&lt;br&gt;CIF files" style="shape=cylinder3;fillColor=#E1BEE7;strokeColor=#7B1FA2;fontSize=10;html=1;size=12;" vertex="1" parent="p2">
+          <mxGeometry x="90" y="140" width="80" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="msim" value="MatterSim&lt;br&gt;安定性評価&lt;br&gt;(ML力場)" style="rounded=1;fillColor=#9C27B0;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="p2">
+          <mxGeometry x="80" y="220" width="110" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pe3" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#7B1FA2;" edge="1" source="mgen" target="candidates" parent="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pe4" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#7B1FA2;" edge="1" source="candidates" target="msim" parent="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Phase 3: 精密計算 -->
+        <mxCell id="p3" value="&lt;b&gt;Phase 3: 精密計算&lt;/b&gt;" style="rounded=1;fillColor=#FFF3E0;strokeColor=#FF9800;fontSize=12;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="20" width="200" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ranked" value="ランキング済み&lt;br&gt;候補リスト&lt;br&gt;(Top ~50)" style="shape=document;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;html=1;" vertex="1" parent="p3">
+          <mxGeometry x="50" y="50" width="100" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dft" value="DFT計算&lt;br&gt;(VASP/QE)&lt;br&gt;バンド構造+DOS" style="rounded=1;fillColor=#FF9800;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="p3">
+          <mxGeometry x="40" y="140" width="120" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pe5" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#FF9800;" edge="1" source="ranked" target="dft" parent="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Phase 4-5: 実験検証 -->
+        <mxCell id="p4" value="&lt;b&gt;Phase 4-5: 実験検証・成果&lt;/b&gt;" style="rounded=1;fillColor=#FFEBEE;strokeColor=#F44336;fontSize=12;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="20" width="260" height="350" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="exp" value="スパッタリング&lt;br&gt;成膜実験" style="rounded=1;fillColor=#F44336;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="p4">
+          <mxGeometry x="80" y="50" width="110" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="bo" value="ベイズ最適化&lt;br&gt;(BoTorch)&lt;br&gt;条件最適化" style="rounded=1;fillColor=#FF9800;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="p4">
+          <mxGeometry x="80" y="130" width="110" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="eval" value="膜特性評価&lt;br&gt;XRD / SEM&lt;br&gt;光学・電気特性" style="rounded=1;fillColor=#EF5350;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="p4">
+          <mxGeometry x="80" y="210" width="110" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="paper" value="&lt;b&gt;論文投稿&lt;/b&gt;" style="shape=document;fillColor=#C8E6C9;strokeColor=#388E3C;fontSize=12;fontStyle=1;html=1;" vertex="1" parent="p4">
+          <mxGeometry x="90" y="290" width="80" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pe6" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#F44336;" edge="1" source="exp" target="bo" parent="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pe7" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#F44336;" edge="1" source="bo" target="eval" parent="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pe8" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#388E3C;" edge="1" source="eval" target="paper" parent="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Cross-phase edges -->
+        <mxCell id="ce1" value="組成制約" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#4CAF50;fontSize=9;" edge="1" source="whitespace" target="mgen" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ce2" value="Top 50" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#2196F3;fontSize=9;" edge="1" source="msim" target="ranked" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ce3" value="実験候補" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#FF9800;fontSize=9;" edge="1" source="dft" target="exp" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Azure Blob Storage (shared) -->
+        <mxCell id="blob-shared" value="Azure Blob Storage&lt;br&gt;(全フェーズ共有)" style="shape=cylinder3;fillColor=#0078D4;fontColor=#FFFFFF;fontSize=10;html=1;size=12;" vertex="1" parent="1">
+          <mxGeometry x="510" y="430" width="120" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="se1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#607D8B;" edge="1" source="candidates" target="blob-shared" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="se2" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#607D8B;" edge="1" source="dft" target="blob-shared" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="se3" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#607D8B;" edge="1" source="eval" target="blob-shared" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
