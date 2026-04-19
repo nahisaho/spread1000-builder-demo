@@ -1,0 +1,198 @@
+<mxfile host="app.diagrams.net" modified="2026-04-19T00:00:00.000Z" agent="SPReAD Builder" version="24.0.0" type="device">
+  <diagram id="system-arch" name="System Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Resource Group -->
+        <mxCell id="rg" value="&lt;b&gt;Resource Group: rg-idmodeling-prod&lt;/b&gt;" style="rounded=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=14;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1350" height="840" as="geometry"/>
+        </mxCell>
+
+        <!-- VNet -->
+        <mxCell id="vnet" value="&lt;b&gt;Managed VNet (Azure ML) — 10.0.0.0/16&lt;/b&gt;" style="rounded=1;fillColor=#E8F5E9;strokeColor=#4CAF50;strokeWidth=2;dashed=1;fontSize=12;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;html=1;" vertex="1" parent="rg">
+          <mxGeometry x="20" y="40" width="880" height="780" as="geometry"/>
+        </mxCell>
+
+        <!-- Subnet: Compute (10.0.1.0/24) -->
+        <mxCell id="subnet-compute" value="&lt;b&gt;sn-compute (10.0.1.0/24)&lt;/b&gt;" style="rounded=1;fillColor=#E3F2FD;strokeColor=#2196F3;fontSize=11;verticalAlign=top;align=left;spacingLeft=8;spacingTop=3;html=1;" vertex="1" parent="vnet">
+          <mxGeometry x="20" y="40" width="840" height="280" as="geometry"/>
+        </mxCell>
+
+        <!-- Azure ML Workspace -->
+        <mxCell id="aml" value="Azure Machine Learning&lt;br&gt;Workspace&lt;br&gt;&lt;i&gt;mlw-idmodeling-prod&lt;/i&gt;" style="shape=mxgraph.azure.machine_learning;fillColor=#0078D4;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="subnet-compute">
+          <mxGeometry x="340" y="40" width="80" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- GPU Cluster -->
+        <mxCell id="gpu" value="GPU Compute Cluster&lt;br&gt;NC24ads_A100_v4&lt;br&gt;(A100 80GB)&lt;br&gt;min:0 / max:2&lt;br&gt;Low-Priority" style="shape=mxgraph.azure.virtual_machine;fillColor=#FF6F00;fontColor=#FFFFFF;fontSize=9;html=1;" vertex="1" parent="subnet-compute">
+          <mxGeometry x="100" y="160" width="100" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Compute Instance -->
+        <mxCell id="ci" value="Compute Instance&lt;br&gt;D4as_v5&lt;br&gt;(4vCPU, 16GB)&lt;br&gt;Dev/EDA" style="shape=mxgraph.azure.virtual_machine;fillColor=#5C9BD5;fontColor=#FFFFFF;fontSize=9;html=1;" vertex="1" parent="subnet-compute">
+          <mxGeometry x="340" y="170" width="80" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Training Jobs Label -->
+        <mxCell id="jobs-label" value="Training Jobs:&lt;br&gt;• PINN / Neural ODE&lt;br&gt;• GNN (GAT)&lt;br&gt;• RL (PPO)&lt;br&gt;• Sweep (Bayesian)" style="rounded=1;fillColor=#FFF8E1;strokeColor=#FFC107;fontSize=9;html=1;align=left;spacingLeft=5;" vertex="1" parent="subnet-compute">
+          <mxGeometry x="560" y="140" width="140" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Subnet: Data (10.0.2.0/24) -->
+        <mxCell id="subnet-data" value="&lt;b&gt;sn-data (10.0.2.0/24)&lt;/b&gt;" style="rounded=1;fillColor=#FFF3E0;strokeColor=#FF9800;fontSize=11;verticalAlign=top;align=left;spacingLeft=8;spacingTop=3;html=1;" vertex="1" parent="vnet">
+          <mxGeometry x="20" y="360" width="400" height="390" as="geometry"/>
+        </mxCell>
+
+        <!-- Blob Storage -->
+        <mxCell id="blob" value="Azure Blob Storage&lt;br&gt;Hot Tier (200 GB)&lt;br&gt;raw/ processed/&lt;br&gt;features/ results/" style="shape=mxgraph.azure.storage;fillColor=#0078D4;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="subnet-data">
+          <mxGeometry x="40" y="50" width="100" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Archive Storage -->
+        <mxCell id="archive" value="Blob Storage&lt;br&gt;Cool Tier (300 GB)&lt;br&gt;archive/" style="shape=mxgraph.azure.storage;fillColor=#5C9BD5;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="subnet-data">
+          <mxGeometry x="200" y="50" width="100" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Lifecycle -->
+        <mxCell id="lifecycle" value="Lifecycle Policy&lt;br&gt;archive/ → Cool 30d" style="rounded=1;fillColor=#FFF8E1;strokeColor=#FFC107;fontSize=9;html=1;" vertex="1" parent="subnet-data">
+          <mxGeometry x="120" y="170" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Private Endpoint: Blob -->
+        <mxCell id="pe-blob" value="Private Endpoint&lt;br&gt;(Blob)" style="rounded=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=9;html=1;dashed=1;" vertex="1" parent="subnet-data">
+          <mxGeometry x="40" y="240" width="100" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Sources Label -->
+        <mxCell id="data-sources" value="&lt;b&gt;Data Sources (Public)&lt;/b&gt;&lt;br&gt;• OWID COVID-19&lt;br&gt;• WHO GHO API&lt;br&gt;• CDC FluView&lt;br&gt;• OxCGRT Policies&lt;br&gt;• Google Mobility" style="rounded=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontSize=9;html=1;align=left;spacingLeft=5;" vertex="1" parent="subnet-data">
+          <mxGeometry x="200" y="200" width="140" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Subnet: Security (10.0.3.0/24) -->
+        <mxCell id="subnet-security" value="&lt;b&gt;sn-security (10.0.3.0/24)&lt;/b&gt;" style="rounded=1;fillColor=#ECEFF1;strokeColor=#607D8B;fontSize=11;verticalAlign=top;align=left;spacingLeft=8;spacingTop=3;html=1;" vertex="1" parent="vnet">
+          <mxGeometry x="440" y="360" width="420" height="390" as="geometry"/>
+        </mxCell>
+
+        <!-- Key Vault -->
+        <mxCell id="kv" value="Azure Key Vault&lt;br&gt;kv-idmodeling-prod&lt;br&gt;RBAC Auth&lt;br&gt;Soft Delete 90d" style="shape=mxgraph.azure.key_vault;fillColor=#0078D4;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="subnet-security">
+          <mxGeometry x="40" y="50" width="90" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Private Endpoint: KV -->
+        <mxCell id="pe-kv" value="Private Endpoint&lt;br&gt;(Key Vault)" style="rounded=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=9;html=1;dashed=1;" vertex="1" parent="subnet-security">
+          <mxGeometry x="40" y="170" width="100" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Entra ID -->
+        <mxCell id="entra" value="Microsoft Entra ID&lt;br&gt;Managed Identity&lt;br&gt;+ RBAC" style="shape=mxgraph.azure.active_directory;fillColor=#0078D4;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="subnet-security">
+          <mxGeometry x="190" y="50" width="90" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- NSG -->
+        <mxCell id="nsg" value="NSG&lt;br&gt;Inbound: AML管理のみ" style="rounded=1;fillColor=#FFCDD2;strokeColor=#E53935;fontSize=9;html=1;" vertex="1" parent="subnet-security">
+          <mxGeometry x="190" y="170" width="110" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Monitoring: App Insights -->
+        <mxCell id="appinsights" value="Application Insights&lt;br&gt;GPU利用率&lt;br&gt;実験メトリクス" style="shape=mxgraph.azure.application_insights;fillColor=#0078D4;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="subnet-security">
+          <mxGeometry x="40" y="260" width="90" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Log Analytics -->
+        <mxCell id="loganalytics" value="Log Analytics&lt;br&gt;30日保持" style="shape=mxgraph.azure.monitor;fillColor=#0078D4;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="subnet-security">
+          <mxGeometry x="190" y="270" width="80" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Azure OpenAI (outside VNet but with PE) -->
+        <mxCell id="aoai" value="Azure OpenAI Service&lt;br&gt;GPT-4o&lt;br&gt;oai-idmodeling-prod&lt;br&gt;Public Access: Disabled" style="shape=mxgraph.azure.cognitive_services;fillColor=#6B3FA0;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="rg">
+          <mxGeometry x="940" y="100" width="120" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Budget Alert -->
+        <mxCell id="budget" value="Azure Budget&lt;br&gt;¥5M Cap&lt;br&gt;70% / 90% / 100%&lt;br&gt;Alert" style="rounded=1;fillColor=#FFEBEE;strokeColor=#F44336;fontSize=10;html=1;" vertex="1" parent="rg">
+          <mxGeometry x="940" y="250" width="120" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Researcher -->
+        <mxCell id="researcher" value="&lt;b&gt;研究者（1名）&lt;/b&gt;" style="shape=mxgraph.azure.user;fillColor=#455A64;fontColor=#FFFFFF;fontSize=12;html=1;" vertex="1" parent="rg">
+          <mxGeometry x="1140" y="100" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- GitHub -->
+        <mxCell id="github" value="GitHub&lt;br&gt;CI/CD&lt;br&gt;(OIDC)" style="rounded=1;fillColor=#24292E;fontColor=#FFFFFF;fontSize=10;html=1;" vertex="1" parent="rg">
+          <mxGeometry x="1130" y="250" width="80" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- MLflow -->
+        <mxCell id="mlflow" value="MLflow&lt;br&gt;Experiment&lt;br&gt;Tracking" style="rounded=1;fillColor=#FFF3E0;strokeColor=#FF9800;fontSize=10;html=1;" vertex="1" parent="rg">
+          <mxGeometry x="940" y="370" width="80" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== Edges ===== -->
+
+        <!-- Researcher → AML -->
+        <mxCell id="e1" value="操作" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#0078D4;fontSize=9;" edge="1" source="researcher" target="aml" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AML → GPU Cluster -->
+        <mxCell id="e2" value="ジョブ投入" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2196F3;fontSize=9;" edge="1" source="aml" target="gpu" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AML → Compute Instance -->
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2196F3;" edge="1" source="aml" target="ci" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- GPU → Blob (data read/write) -->
+        <mxCell id="e4" value="データ読み書き" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#FF9800;fontSize=9;" edge="1" source="gpu" target="blob" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- CI → Blob -->
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#FF9800;" edge="1" source="ci" target="blob" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AML → Key Vault -->
+        <mxCell id="e6" value="シークレット" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#607D8B;fontSize=9;" edge="1" source="aml" target="kv" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AML → OpenAI -->
+        <mxCell id="e7" value="GPT-4o&lt;br&gt;データ抽出" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#6B3FA0;fontSize=9;" edge="1" source="ci" target="aoai" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AppInsights → GPU (monitoring) -->
+        <mxCell id="e8" value="監視" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#607D8B;fontSize=9;" edge="1" source="appinsights" target="gpu" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AppInsights → Log Analytics -->
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#607D8B;" edge="1" source="appinsights" target="loganalytics" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- AML → MLflow -->
+        <mxCell id="e10" value="実験ログ" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#FF9800;fontSize=9;" edge="1" source="aml" target="mlflow" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- GitHub → AML (CI/CD) -->
+        <mxCell id="e11" value="Bicep Deploy&lt;br&gt;(OIDC)" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#24292E;fontSize=9;" edge="1" source="github" target="aml" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Blob → Archive (lifecycle) -->
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#FFC107;" edge="1" source="blob" target="archive" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
